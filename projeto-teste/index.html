@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Teste – Portfólio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a1510;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; width: 100%; }
+        h1 { font-size: 2.5rem; color: #ea580c; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2rem; color: #94a3b8; margin-bottom: 30px; }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            background: #0f1d16;
+        }
+        .carousel-slides { display: flex; transition: transform 0.5s ease-in-out; }
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            background: #0a1510;
+            display: block;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 21, 16, 0.7);
+            color: white;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        .carousel-btn:hover { background: rgba(234, 88, 12, 0.8); }
+        .carousel-btn.prev { left: 15px; }
+        .carousel-btn.next { right: 15px; }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        .carousel-indicator {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-indicator.active { background: #ea580c; }
+
+        .description {
+            background: #0f1d16;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .description h2 { color: #ea580c; margin-bottom: 15px; }
+        .description p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .tag {
+            background: #1e3a2a;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #f1f5f9;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        .btn-code { background: #ea580c; color: white; }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 40px;
+        }
+        footer a { color: #ea580c; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Projeto Teste</h1>
+        <p class="subtitle">Projeto de validação — usado para verificar a integração com o portfólio</p>
+
+        <!-- 🎥 VÍDEO -->
+        <div class="video-wrapper">
+            <iframe
+                src="https://www.youtube.com/embed/jNQXAC9IVRw"
+                title="Vídeo de teste"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- 🎠 CARROSSEL -->
+        <div class="carousel-container" id="carousel">
+            <div class="carousel-slides" id="carouselSlides"></div>
+            <button class="carousel-btn prev" id="btnPrev">&#10094;</button>
+            <button class="carousel-btn next" id="btnNext">&#10095;</button>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </div>
+
+        <!-- 📋 DESCRIÇÃO -->
+        <div class="description">
+            <h2>Sobre o projeto</h2>
+            <p>
+                Este é um projeto de teste criado para validar a integração do portfólio com o GitHub Pages.
+                Ele não tem funcionalidade real — serve apenas para confirmar que a estrutura de pastas,
+                o carregamento de imagens, o player de vídeo e o carregamento no iframe da aba Prévia
+                funcionam corretamente.
+            </p>
+            <p>
+                <strong>Funcionalidades principais:</strong><br>
+                ✅ Verificar se o projeto abre na URL pública do GitHub Pages<br>
+                ✅ Confirmar que o carrossel de imagens carrega<br>
+                ✅ Validar o player do YouTube<br>
+                ✅ Testar a aba Prévia (iframe) no portfólio<br>
+                ✅ Confirmar que aparece na sidebar do portfólio
+            </p>
+
+            <div class="tech-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Teste</span>
+            </div>
+
+            <div class="buttons">
+                <a href="https://github.com/AlbertoBernJr/GCP-GAS/tree/main/projeto-teste"
+                   class="btn btn-code" target="_blank">
+                   📁 Ver código
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                Projeto desenvolvido por <strong>Alberto Bernardo</strong> •
+                <a href="https://github.com/AlbertoBernJr" target="_blank">GitHub</a> •
+                <a href="https://linkedin.com/in/AlbertoBernJr" target="_blank">LinkedIn</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const images = [
+            'fotos/01.svg',
+            'fotos/02.svg',
+            'fotos/03.svg',
+            'fotos/04.svg'
+        ];
+
+        const slidesContainer = document.getElementById('carouselSlides');
+        const indicatorsContainer = document.getElementById('carouselIndicators');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        let currentIndex = 0;
+
+        images.forEach((src, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `Imagem ${index + 1} do projeto`;
+            slide.appendChild(img);
+            slidesContainer.appendChild(slide);
+
+            const indicator = document.createElement('button');
+            indicator.className = 'carousel-indicator' + (index === 0 ? ' active' : '');
+            indicator.setAttribute('data-index', index);
+            indicator.addEventListener('click', () => goToSlide(index));
+            indicatorsContainer.appendChild(indicator);
+        });
+
+        function updateCarousel() {
+            slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            document.querySelectorAll('.carousel-indicator').forEach((ind, i) => {
+                ind.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            if (currentIndex < 0) currentIndex = images.length - 1;
+            if (currentIndex >= images.length) currentIndex = 0;
+            updateCarousel();
+        }
+
+        btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+        btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+        updateCarousel();
+    </script>
+</body>
+</html>
